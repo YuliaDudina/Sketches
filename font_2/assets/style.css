@@ -1,0 +1,292 @@
+
+@font-face {
+	font-family: "Unica Var";
+	src: url("unica.woff2") format("woff2");
+	font-weight: 1 1000;
+	font-style: normal;
+}
+
+* {
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-size: 11px;
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	height: 100%;
+	background: #dddddd;
+	color: #6d6d6d;
+	touch-action: none;
+}
+
+.title {
+	font-weight: bold;
+}
+
+#info {
+	position: absolute;
+	top: 16px;
+	left: 16px;
+	margin: 0;
+	line-height: 14px;
+}
+
+#info p {
+	margin: 0;
+}
+
+.stage {
+	min-height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.frame {
+	position: relative;
+	height: min(60vh, calc((100vw - 80px) * 10 / 7));
+	max-height: 60vh;
+	aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+	.frame {
+		width: min(70vw, calc(60vh * 7 / 10));
+		max-width: 70vw;
+		height: auto;
+	}
+}
+
+#sheet {
+	width: 100%;
+	height: 100%;
+	background: #fff;
+	position: relative;
+	overflow: hidden;
+}
+
+.grid {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+
+@keyframes scrolling {
+	0% {
+		transform: translateX(0%);
+	}
+
+	100% {
+		transform: translateX(-46.4rem);
+	}
+}
+
+.scrolling {
+	display: flex;
+	overflow: visible;
+	animation: scrolling 3s linear infinite;
+}
+
+.cell-in-flex {
+	flex-grow: 1;
+	flex-shrink: 0;
+}
+
+.row {
+	display: flex;
+	height: 33.3%;
+	border-bottom: 1px solid white;
+}
+
+.row:last-child {
+	height: 33.4%;
+	border-bottom: 0;
+}
+
+
+.cell {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.glyph {
+	color: #000;
+	font-size: 120px;
+	line-height: 100%;
+	font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-variation-settings: "wght" 100;
+}
+
+.mini {
+	display: grid;
+
+	grid-template-rows: 1fr 1fr;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+
+.mini .glyph {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 50px;
+}
+
+.weight-unica {
+	font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	animation: weight-unica 6s ease-in-out infinite alternate;
+	font-size: 9rem;
+	color: #000
+}
+
+@keyframes weight-unica {
+
+	0% {
+		font-variation-settings: "ital" 0, "wdth" 62, "wght" 100
+	}
+
+	10% {
+		font-variation-settings: "ital" 0, "wdth" 100, "wght" 100
+	}
+
+	20% {
+		font-variation-settings: "ital" 0, "wdth" 100, "wght" 900
+	}
+
+	40% {
+		font-variation-settings: "ital" 0, "wdth" 62, "wght" 900
+	}
+
+	50% {
+		font-variation-settings: "ital" 1, "wdth" 62, "wght" 100
+	}
+
+	60% {
+		font-variation-settings: "ital" 1, "wdth" 100, "wght" 100
+	}
+
+	80% {
+		font-variation-settings: "ital" 1, "wdth" 100, "wght" 900
+	}
+
+	90% {
+		font-variation-settings: "ital" 1, "wdth" 62, "wght" 900
+	}
+
+	100% {
+		font-variation-settings: "ital" 0, "wdth" 62, "wght" 100
+	}
+
+}
+
+.weight {
+	animation: weight 2s ease-in-out infinite alternate-reverse;
+}
+
+.italic {
+	animation: italic 2s ease-in-out infinite alternate-reverse;
+}
+
+.width {
+	animation: width 2s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes weight {
+	0% {
+		font-variation-settings: "wght" 900;
+	}
+
+	50% {
+		font-variation-settings: "wght" 100;
+
+	}
+	100% {
+		font-variation-settings: "wght" 900;
+	}
+}
+
+@keyframes italic {
+	0% {
+		font-variation-settings: "ital" 0;
+	}
+
+	50% {
+		font-variation-settings: "ital" 1;
+	}
+	100% {
+		font-variation-settings: "ital" 0;
+	}
+}
+
+@keyframes width {
+	0% {
+		font-variation-settings: "wdth" 100;
+	}
+
+	50% {
+		font-variation-settings: "wdth" 62;
+	}
+	100% {
+		font-variation-settings: "wdth" 100;
+	}
+}
+
+
+.crop {
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	pointer-events: none;
+}
+
+.tl {
+	left: 0;
+	top: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(-100%);
+}
+
+.tr {
+	right: 0;
+	top: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-bottom: 1px solid #8a8a8a;
+	transform: translateX(100%);
+}
+
+.bl {
+	left: 0;
+	bottom: -18px;
+	border-right: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(-100%);
+}
+
+.br {
+	right: 0;
+	bottom: -18px;
+	border-left: 1px solid #8a8a8a;
+	border-top: 1px solid #8a8a8a;
+	transform: translateX(100%);
+}
+
+.bg {
+	background-color: #000;
+}
+
+.bg2 {
+	background-color: #000;
+	overflow: hidden;
+	width: 200%;
+}
+
+.color {
+	color: white;
+}
